@@ -5,7 +5,7 @@ export type CreateAffiliateProgramInput = {
   network: string;
   affiliateId: string;
   baseUrl: string;
-  commission?: string;
+  commission?: string | null;
   categories?: string[];
   active?: boolean;
 };

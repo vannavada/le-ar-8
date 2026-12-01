@@ -7,7 +7,7 @@ const programCreateSchema = z.object({
   network: z.string().min(1).max(50),
   affiliateId: z.string().min(1).max(100),
   baseUrl: z.string().url(),
-  commission: z.string().max(50).optional(),
+  commission: z.string().max(50).nullable().optional(), // null clears it
   categories: z.array(z.string()).optional(),
   active: z.boolean().optional(),
 });
