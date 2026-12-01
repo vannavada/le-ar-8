@@ -6,6 +6,7 @@ import { SessionProvider } from "@/components/SessionProvider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/layout/footer";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const instrumentSerif = Instrument_Serif({
@@ -16,6 +17,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "le-ar-8 — NRI & Cross-Border Finance Tools, Reviews & Essays",
     template: "%s — le-ar-8",
