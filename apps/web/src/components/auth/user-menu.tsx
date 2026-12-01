@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 
@@ -8,6 +9,7 @@ interface UserMenuProps {
     name?: string | null;
     email?: string | null;
     image?: string | null;
+    role?: string;
   };
 }
 
@@ -48,6 +50,15 @@ export function UserMenu({ user }: UserMenuProps) {
           <div className="px-4 py-2 text-xs text-muted-foreground border-b border-border">
             {user.email}
           </div>
+          {user.role === "ADMIN" && (
+            <Link
+              href="/admin/affiliates"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2 text-sm text-foreground hover:bg-muted"
+            >
+              Affiliate programs
+            </Link>
+          )}
           <button
             onClick={() => signOut({ callbackUrl: "/" })}
             className="block w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-muted"
